@@ -1,0 +1,7 @@
+requests
+openai
+flask
+flask_cors
+python-dotenv
+js
+logging

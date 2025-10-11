@@ -1,0 +1,22 @@
+{
+    "name": "pyscript",
+    "description": "Run Python code directly in the browser",
+    "url": "https://pyscript.net",
+    "icon": "https://pyscript.net/favicon.ico",
+    "tags": [
+        "python",
+        "web",
+        "frontend",
+        "browser",
+        "wasm",
+        "webassembly"
+    ],
+    "files": {
+        "py_main.py": "./py_main.py",
+        "dates.py": "./dates.py"
+  },
+    "packages": [
+        "micropip",
+        "pyodide-http"
+    ]
+}
