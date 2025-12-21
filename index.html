@@ -15,39 +15,62 @@
 
 	<body>
 		<header>
-			<img src="images/add.svg" alt="Dodgy Dave's Stock Predictions">
+            <!-- SVG Icon inline or via img tag. Let's use img for simplicity as intended -->
+			<img src="images/add.svg" alt="Logo">
+			<h1>Stock 🔮 Guru</h1>
 		</header>
 		<main>
 			<section class="action-panel">
 				<div id="ticker-input-form">
 					<label for="ticker-input">
-						Add up to 3 stock tickers below to get a super accurate stock predictions report👇
+						Add up to 3 stock tickers to get a "highly accurate" Gen Z prediction 👇
 					</label>
 					<div class="form-input-control">
-						<input type="text" id="ticker-input" placeholder="MSFT">
+						<input type="text" id="ticker-input" placeholder="e.g. MSFT" maxlength="5">
 						<button class="add-ticker-btn" type="button" id="add-btn">
-						<img src="images/add.svg" class="add-ticker-svg" alt="add">
+						    <img src="images/add.svg" class="add-ticker-svg" alt="add">
 						</button>
 					</div>
 				</div>
-				<p class="ticker-choice-display">
-					Your tickers will appear here...
-				</p>
+				<div class="ticker-choice-display">
+					<!-- Tickers go here -->
+				</div>
 				<button class="generate-report-btn" type="button" disabled>
-					Generate Report
+					Generate Report ✨
 				</button>
-				<p class="tag-line">Always correct 15% of the time!</p>
+				<p class="tag-line">Always correct 15% of the time! 🚀</p>
+
+                <!-- API Configuration Panel (Hidden by default) -->
+                <div id="api-config" class="api-config-panel">
+                    <h3>⚠️ API Setup Needed</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">The server is missing valid keys or they expired. Please enter your own to continue.</p>
+
+                    <div class="api-input-group">
+                        <label for="polygon-key">Polygon.io API Key</label>
+                        <input type="text" id="polygon-key" placeholder="Enter Polygon Key">
+                    </div>
+
+                    <div class="api-input-group">
+                        <label for="hf-token">Hugging Face Token</label>
+                        <input type="text" id="hf-token" placeholder="Enter HF Token">
+                    </div>
+
+                    <button class="retry-btn" id="retry-btn">Save & Retry 🔄</button>
+                </div>
+
 			</section>
+
 			<section class="loading-panel">
-				<img src="images/loader.svg" alt="loading">
-				<div id="api-message">Querying Stocks API...</div>
+				<img src="images/loader.svg" alt="loading" width="50">
+				<div id="api-message">Vibing with the Algo... 🤖</div>
 			</section>
+
 			<section class="output-panel">
-				<h2>Your Report 😜</h2>
+				<!-- Report goes here -->
 			</section>
 		</main>
 		<footer>
-			&copy; This is not real financial advice!
+			&copy; 2025 This is not real financial advice! DYOR. 💸
 		</footer>
 	<!-- PyScript: load the Python client -->
     <script type="py" src="py_main.py" config="pyscript.json"></script>

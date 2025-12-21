@@ -6,13 +6,127 @@
  * Restarting with stat
  * Debugger is active!
  * Debugger PIN: 132-491-319
-127.0.0.1 - - [21/Dec/2025 01:41:32] "[35m[1mPOST /api/report HTTP/1.1[0m" 502 -
-127.0.0.1 - - [21/Dec/2025 01:41:56] "[35m[1mPOST /api/report HTTP/1.1[0m" 502 -
- * Detected change in '/app/server.py', reloading
-called api report
-Polygon API error: 401 Client Error: Unauthorized for url: https://api.polygon.io/v2/aggs/ticker/AAPL/range/1/day/2023-10-01/2023-10-02?apiKey=your%20polygon%20api%20key
-called api report
-Polygon API error: 401 Client Error: Unauthorized for url: https://api.polygon.io/v2/aggs/ticker/AAPL/range/1/day/2023-10-01/2023-10-02?apiKey=MY_TEST_KEY
+127.0.0.1 - - [21/Dec/2025 02:05:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:42] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:42] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:42] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:43] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:46] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:46] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:05:47] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Dec/2025 02:06:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:20] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:20] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:20] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:20] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:22] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:22] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:06:24] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Dec/2025 02:07:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:03] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:03] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:03] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:04] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:06] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:06] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:07] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Dec/2025 02:07:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:43] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:43] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:43] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:43] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:46] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:46] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:07:47] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+ * Detected change in '/app/py_main.py', reloading
+Serving static file: index.html
+Serving static file: index.css
+Serving static file: images/loader.svg
+Serving static file: images/add.svg
+Serving static file: pyscript.json
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: py_main.py
+Serving static file: index.html
+Serving static file: index.css
+Serving static file: images/add.svg
+Serving static file: images/loader.svg
+Serving static file: pyscript.json
+Serving static file: py_main.py
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: index.html
+Serving static file: images/loader.svg
+Serving static file: index.css
+Serving static file: images/add.svg
+Serving static file: pyscript.json
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: py_main.py
+Serving static file: index.html
+Serving static file: index.css
+Serving static file: images/loader.svg
+Serving static file: images/add.svg
+Serving static file: pyscript.json
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: py_main.py
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 132-491-319
+127.0.0.1 - - [21/Dec/2025 02:08:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:39] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:39] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:39] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:39] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:42] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:42] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:08:43] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Dec/2025 02:09:41] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:41] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:41] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:41] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:41] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:44] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:44] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:09:45] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+ * Detected change in '/app/py_main.py', reloading
+Serving static file: index.html
+Serving static file: index.css
+Serving static file: images/add.svg
+Serving static file: images/loader.svg
+Serving static file: pyscript.json
+Serving static file: py_main.py
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: index.html
+Serving static file: index.css
+Serving static file: images/loader.svg
+Serving static file: images/add.svg
+Serving static file: pyscript.json
+Serving static file: py_main.py
+Serving static file: dates.py
+Serving static file: py_main.py
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 132-491-319
+127.0.0.1 - - [21/Dec/2025 02:10:46] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:46] "GET /images/loader.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:46] "GET /images/add.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:46] "GET /index.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:46] "GET /pyscript.json HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:49] "GET /dates.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:49] "GET /py_main.py HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2025 02:10:50] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+ * Detected change in '/app/py_main.py', reloading
+Serving static file: index.html
+Serving static file: images/add.svg
+Serving static file: images/loader.svg
+Serving static file: index.css
+Serving static file: pyscript.json
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: py_main.py
  * Restarting with stat
  * Debugger is active!
  * Debugger PIN: 132-491-319
