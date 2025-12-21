@@ -18,27 +18,38 @@ CORS(app) # Enable CORS just in case
 POLYGON_KEY = os.getenv("POLYGON_API_KEY")
 HF_TOKEN = os.getenv("HF_TOKEN")
 
-def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str) -> str:
-    if not POLYGON_KEY:
+def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str, api_key: str) -> str:
+    if not api_key:
         raise ValueError("POLYGON_API_KEY is missing")
 
     url = (
         f"https://api.polygon.io/v2/aggs/ticker/{ticker}/range/1/day/"
-        f"{start_date}/{end_date}?apiKey={POLYGON_KEY}"
+        f"{start_date}/{end_date}?apiKey={api_key}"
     )
     r = requests.get(url, timeout=15)
-    r.raise_for_status()
+    try:
+        r.raise_for_status()
+    except requests.HTTPError as e:
+        # Avoid leaking the API key in the error message
+        print(f"Polygon API error status: {r.status_code}")
+        if r.status_code == 401:
+            raise ValueError("Polygon API key is invalid or unauthorized")
+        elif r.status_code == 403:
+             raise ValueError("Polygon API key does not have access to this resource")
+        else:
+             raise ValueError(f"Polygon API returned status {r.status_code}")
+
     print("Polygon raw response:", r.text)
     return r.text
 
-def create_openai_report(data: str) -> str:
-    if not HF_TOKEN:
+def create_openai_report(data: str, api_key: str) -> str:
+    if not api_key:
         raise ValueError("HF_TOKEN is missing")
 
     # Using Hugging Face Inference Router via OpenAI SDK-compatible interface
     client = OpenAI(
         base_url="https://router.huggingface.co/v1",
-        api_key=HF_TOKEN,
+        api_key=api_key,
     )
     messages = [
         {
@@ -85,9 +96,21 @@ def api_report():
     start_date = body.get("start_date")
     end_date = body.get("end_date")
 
+    # Allow client to override keys
+    global POLYGON_KEY, HF_TOKEN
+    client_polygon_key = body.get("polygon_api_key")
+    client_hf_token = body.get("hf_token")
+
+    # Use client keys if provided, otherwise stick to env (or previous)
+    # Note: modifying global vars is not thread-safe for concurrent requests with different keys,
+    # but for this simple app it works. Ideally pass keys to functions.
+    # A better approach is to pass keys as arguments.
+    current_polygon_key = client_polygon_key if client_polygon_key else POLYGON_KEY
+    current_hf_token = client_hf_token if client_hf_token else HF_TOKEN
+
     if not tickers:
         return jsonify({"error": "no tickers provided"}), 400
-    if not POLYGON_KEY or not HF_TOKEN:
+    if not current_polygon_key or not current_hf_token:
         return jsonify({"error": "server missing API keys"}), 500
     if not start_date or not end_date:
         return jsonify({"error": "missing date range"}), 400
@@ -95,15 +118,19 @@ def api_report():
     try:
         pieces = []
         for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date))
+            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
-        report = create_openai_report(data)
+        report = create_openai_report(data, current_hf_token)
         print("Generated report:", report)
         return jsonify({"report": str(report)})
-    except requests.HTTPError as e:
-        return jsonify({"error": f"Polygon API error: {e}"}), 502
+    except ValueError as e:
+        # Catch our sanitized errors
+        return jsonify({"error": f"Polygon API error: {str(e)}"}), 502
+    except requests.RequestException as e:
+        # Catch other connection errors (timeouts, etc)
+        return jsonify({"error": "Failed to connect to Polygon API"}), 502
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

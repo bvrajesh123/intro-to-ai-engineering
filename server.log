@@ -6,29 +6,13 @@
  * Restarting with stat
  * Debugger is active!
  * Debugger PIN: 132-491-319
-127.0.0.1 - - [21/Dec/2025 01:05:56] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:06:02] "[35m[1mPOST /api/report HTTP/1.1[0m" 502 -
-127.0.0.1 - - [21/Dec/2025 01:08:16] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:16] "GET /images/add.svg HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:16] "GET /index.css HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:16] "GET /images/loader.svg HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:17] "GET /pyscript.json HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:21] "GET /dates.py HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:21] "GET /py_main.py HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:08:22] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
-127.0.0.1 - - [21/Dec/2025 01:09:01] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:01] "GET /index.css HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:01] "GET /images/loader.svg HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:01] "GET /images/add.svg HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:01] "GET /pyscript.json HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:04] "GET /dates.py HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:04] "GET /py_main.py HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:05] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
-127.0.0.1 - - [21/Dec/2025 01:09:44] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:44] "GET /index.css HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:44] "GET /images/loader.svg HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:44] "GET /images/add.svg HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:45] "GET /pyscript.json HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:47] "GET /dates.py HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:47] "GET /py_main.py HTTP/1.1" 200 -
-127.0.0.1 - - [21/Dec/2025 01:09:48] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Dec/2025 01:41:32] "[35m[1mPOST /api/report HTTP/1.1[0m" 502 -
+127.0.0.1 - - [21/Dec/2025 01:41:56] "[35m[1mPOST /api/report HTTP/1.1[0m" 502 -
+ * Detected change in '/app/server.py', reloading
+called api report
+Polygon API error: 401 Client Error: Unauthorized for url: https://api.polygon.io/v2/aggs/ticker/AAPL/range/1/day/2023-10-01/2023-10-02?apiKey=your%20polygon%20api%20key
+called api report
+Polygon API error: 401 Client Error: Unauthorized for url: https://api.polygon.io/v2/aggs/ticker/AAPL/range/1/day/2023-10-01/2023-10-02?apiKey=MY_TEST_KEY
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 132-491-319
