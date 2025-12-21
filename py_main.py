@@ -102,7 +102,14 @@ def render_report(report):
         out.appendChild(p)
     else:
         # Error or weird format
-        out.innerHTML = f"<h2>Oof, something weird happened 💀</h2><pre>{json.dumps(report, indent=2)}</pre>"
+        out.innerHTML = (
+            "<h2>Keys Invalid 💀</h2>"
+            "<p>Please replace your Polygon and Hugging Face API keys in the settings below to continue.</p>"
+            f"<pre>{json.dumps(report, indent=2)}</pre>"
+        )
+        # Ensure config panel is visible if we hit this state (likely an error report)
+        q('#api-config').style.display = 'block'
+        q('.action-panel').style.display = 'block'
 
     out.style.display = 'flex'
 

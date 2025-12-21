@@ -118,3 +118,15 @@ Serving static file: py_main.py
 127.0.0.1 - - [21/Dec/2025 02:10:49] "GET /dates.py HTTP/1.1" 200 -
 127.0.0.1 - - [21/Dec/2025 02:10:49] "GET /py_main.py HTTP/1.1" 200 -
 127.0.0.1 - - [21/Dec/2025 02:10:50] "[36mGET /py_main.py HTTP/1.1[0m" 304 -
+ * Detected change in '/app/py_main.py', reloading
+Serving static file: index.html
+Serving static file: images/add.svg
+Serving static file: images/loader.svg
+Serving static file: index.css
+Serving static file: pyscript.json
+Serving static file: dates.py
+Serving static file: py_main.py
+Serving static file: py_main.py
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 132-491-319
