@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import json
 from typing import List
 
 from flask import Flask, request, jsonify, send_from_directory
@@ -8,24 +9,19 @@ from flask_cors import CORS
 import requests
 from openai import OpenAI
 from dotenv import load_dotenv
-import json
 
 load_dotenv()  # load .env for local dev
 
 app = Flask(__name__)
-
-@app.route('/', defaults={'filename': 'index.html'})
-@app.route('/<path:filename>')
-def serve_static(filename):
-    print("Serving static file:", filename)
-    root_dir = os.path.dirname(os.path.abspath(__file__))
-    print("Root dir:", root_dir)
-    return send_from_directory(root_dir, filename)
+CORS(app) # Enable CORS just in case
 
 POLYGON_KEY = os.getenv("POLYGON_API_KEY")
 HF_TOKEN = os.getenv("HF_TOKEN")
 
 def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str) -> str:
+    if not POLYGON_KEY:
+        raise ValueError("POLYGON_API_KEY is missing")
+
     url = (
         f"https://api.polygon.io/v2/aggs/ticker/{ticker}/range/1/day/"
         f"{start_date}/{end_date}?apiKey={POLYGON_KEY}"
@@ -36,6 +32,9 @@ def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str) -> str
     return r.text
 
 def create_openai_report(data: str) -> str:
+    if not HF_TOKEN:
+        raise ValueError("HF_TOKEN is missing")
+
     # Using Hugging Face Inference Router via OpenAI SDK-compatible interface
     client = OpenAI(
         base_url="https://router.huggingface.co/v1",
@@ -63,27 +62,25 @@ def create_openai_report(data: str) -> str:
     content = resp.choices[0].message.content
     return content or ""
 
-@app.route("/api/report", methods=["GET","POST"])
-
+@app.route("/api/report", methods=["GET", "POST"])
 def api_report():
     print("called api report")
     try:
         if request.method == "GET":
             return jsonify({"error": "Use POST with JSON body"}), 405
-        # Flask is failing to read the JSON, so we read the raw data
-        raw_body_text = request.get_data(as_text=True)
-        print("RAW BODY RECEIVED:", raw_body_text)
-        
-        # Now, manually try to parse it (this is what get_json should do)
-        body = json.loads(raw_body_text)
-        
+
+        # Try to get JSON from Flask first
+        body = request.get_json()
+        if body is None:
+            # Fallback to manual parsing if needed
+            raw_body_text = request.get_data(as_text=True)
+            print("RAW BODY RECEIVED:", raw_body_text)
+            body = json.loads(raw_body_text)
+
     except Exception as e:
-        # If the manual load fails, we print the raw body and return an error
-        print(f"ERROR: Manual JSON parse failed: {e}")
-        return jsonify({"error": f"Failed to parse data: {raw_body_text}"}), 400
-    # -----------------------------------------------------------------
-    
-    # OLD CODE (REMAINS THE SAME, BUT NOW USES OUR MANUALLY PARSED 'body')
+        print(f"ERROR: JSON parse failed: {e}")
+        return jsonify({"error": f"Failed to parse data: {e}"}), 400
+
     tickers: List[str] = body.get("tickers", [])
     start_date = body.get("start_date")
     end_date = body.get("end_date")
@@ -110,8 +107,14 @@ def api_report():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-
-
+# Serve static files last to ensure API routes take precedence
+@app.route('/', defaults={'filename': 'index.html'})
+@app.route('/<path:filename>')
+def serve_static(filename):
+    print("Serving static file:", filename)
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    # print("Root dir:", root_dir)
+    return send_from_directory(root_dir, filename)
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
