@@ -4,7 +4,7 @@ from pyscript import ffi
 
 TICKERS = []
 
-def q(sel): 
+def q(sel):
     return document.querySelector(sel)
 
 def render_tickers():
@@ -16,6 +16,7 @@ def render_tickers():
         span.classList.add('ticker')
         div.appendChild(span)
     print(f"Rendered TICKERS: {TICKERS}")
+
 async def fetch_report():
     print("Fetching report for tickers:", TICKERS)
     payload = {
@@ -59,6 +60,8 @@ def render_report(report):
     out.style.display = 'flex'
 
 async def on_generate(evt=None):
+    if evt:
+        evt.preventDefault()
     print(f"TICKERS list size before API call: {len(TICKERS)}")
     q('.action-panel').style.display = 'none'
     q('.loading-panel').style.display = 'flex'
@@ -80,16 +83,21 @@ def setup_ui():
 
     def on_add_click(evt):
         print("+ clicked")
-        
+
         val = input_el.value.strip().upper()
         if len(val) >= 3 and val not in TICKERS and len(TICKERS) < 3:
             TICKERS.append(val)
             input_el.value = ''
             render_tickers()
             gen_btn.disabled = False
-            
+
+    def handle_generate_click(e):
+        e.preventDefault()
+        asyncio.ensure_future(on_generate(e))
+
     on_add_click_proxy = ffi.create_proxy(on_add_click)
-    on_generate_proxy = ffi.create_proxy(lambda e: (e.preventDefault(),(asyncio.ensure_future(on_generate(e)))))
+    on_generate_proxy = ffi.create_proxy(handle_generate_click)
+
     add_btn.addEventListener("click", on_add_click_proxy)
     gen_btn.addEventListener("click", on_generate_proxy)
 
