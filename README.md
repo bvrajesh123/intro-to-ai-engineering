@@ -20,10 +20,6 @@ The course introduced how AI models and APIs can be used to build real-world app
 ---
 
 ## 🚀 Projects
-### 🟦 JS Version
-Simple AI-powered web app using JavaScript and OpenAI-like API calls.
-> Path: `/js-version/ai_app.js`
-
 ### 🐍 Python Version
 Reimplementation of the same logic in Python using the requests library for API handling.
 > Path: `/python-version/ai_app.py`
