@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import json
+import concurrent.futures
 from typing import List
 
 from flask import Flask, request, jsonify, send_from_directory
@@ -117,8 +118,17 @@ def api_report():
 
     try:
         pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        # Parallelize Polygon API calls
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            # Create a list of futures to maintain order
+            futures = [
+                executor.submit(fetch_polygon_for_ticker, t, start_date, end_date, current_polygon_key)
+                for t in tickers
+            ]
+
+            # Collect results as they complete (or in order if we iterate futures)
+            for future in futures:
+                pieces.append(future.result())
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
