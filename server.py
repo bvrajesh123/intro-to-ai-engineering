@@ -116,9 +116,19 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
-        pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        from concurrent.futures import ThreadPoolExecutor
+
+        # Parallelize Polygon API requests
+        # Why: Reduces total latency from sum(requests) to max(requests) approx.
+        # Use ThreadPoolExecutor because these are I/O bound operations.
+        # Cap max_workers to 5 to avoid resource exhaustion
+        with ThreadPoolExecutor(max_workers=min(len(tickers), 5)) as executor:
+            # Map returns results in the order of the iterable (tickers)
+            results = executor.map(
+                lambda t: fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key),
+                tickers
+            )
+            pieces = list(results)
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
