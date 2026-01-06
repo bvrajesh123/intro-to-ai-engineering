@@ -7,6 +7,7 @@ from typing import List
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import requests
+from concurrent.futures import ThreadPoolExecutor
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -116,9 +117,16 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
+        # Use ThreadPoolExecutor to fetch data in parallel
+        # This significantly reduces wait time when multiple tickers are requested
         pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            futures = [
+                executor.submit(fetch_polygon_for_ticker, t, start_date, end_date, current_polygon_key)
+                for t in tickers
+            ]
+            # Collect results in order (futures list maintains order)
+            pieces = [f.result() for f in futures]
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
