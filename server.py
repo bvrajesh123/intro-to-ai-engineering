@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import json
 from typing import List
+import concurrent.futures
 
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
@@ -116,9 +117,18 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
+        # Performance optimization: Fetch ticker data in parallel
+        # This reduces total wait time from (N * latency) to (max(latency))
         pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+            # Submit all tasks
+            futures = [
+                executor.submit(fetch_polygon_for_ticker, t, start_date, end_date, current_polygon_key)
+                for t in tickers
+            ]
+            # Collect results in order (result() blocks until completion)
+            for f in futures:
+                pieces.append(f.result())
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
