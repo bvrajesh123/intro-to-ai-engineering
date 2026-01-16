@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import json
+import concurrent.futures
 from typing import List
 
 from flask import Flask, request, jsonify, send_from_directory
@@ -116,9 +117,17 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
+        # Parallelize fetching polygon data
         pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+            # Use map to preserve order of results
+            # We use a lambda to bind the constant arguments
+            future_results = executor.map(
+                lambda t: fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key),
+                tickers
+            )
+            # Convert to list to trigger execution and catch exceptions
+            pieces = list(future_results)
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
