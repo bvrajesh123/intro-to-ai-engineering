@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import json
 from typing import List
+import concurrent.futures
 
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
@@ -117,8 +118,20 @@ def api_report():
 
     try:
         pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        # Parallelize fetching of tickers
+        # Using ThreadPoolExecutor to fetch data concurrently.
+        # This significantly speeds up requests when multiple tickers are provided.
+        # max_workers=5 is sufficient for the small limit of 3 tickers.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+            # Helper to bind arguments
+            def fetch_one(ticker):
+                return fetch_polygon_for_ticker(ticker, start_date, end_date, current_polygon_key)
+
+            # map maintains order of results matching tickers
+            results = executor.map(fetch_one, tickers)
+
+            # list() forces evaluation and raises any exceptions from the tasks
+            pieces = list(results)
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
