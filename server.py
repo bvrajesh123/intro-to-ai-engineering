@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import json
+import concurrent.futures
 from typing import List
 
 from flask import Flask, request, jsonify, send_from_directory
@@ -41,6 +42,18 @@ def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str, api_ke
 
     print("Polygon raw response:", r.text)
     return r.text
+
+def fetch_all_stock_data(tickers: List[str], start_date: str, end_date: str, api_key: str) -> str:
+    pieces = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        # We want to preserve order so that the report is somewhat deterministic
+        # executor.map returns results in the same order as the input iterable
+        results = executor.map(lambda t: fetch_polygon_for_ticker(t, start_date, end_date, api_key), tickers)
+
+        # Force evaluation to catch exceptions here or return the list
+        pieces = list(results)
+
+    return "\n".join(pieces)
 
 def create_openai_report(data: str, api_key: str) -> str:
     if not api_key:
@@ -116,11 +129,7 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
-        pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
-
-        data = "\n".join(pieces)
+        data = fetch_all_stock_data(tickers, start_date, end_date, current_polygon_key)
         print("Fetched data:", data)
         report = create_openai_report(data, current_hf_token)
         print("Generated report:", report)
