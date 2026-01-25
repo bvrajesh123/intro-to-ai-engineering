@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import json
 from typing import List
+import concurrent.futures
 
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
@@ -41,6 +42,17 @@ def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str, api_ke
 
     print("Polygon raw response:", r.text)
     return r.text
+
+def fetch_all_tickers_data(tickers: List[str], start_date: str, end_date: str, api_key: str) -> List[str]:
+    """Fetches Polygon data for multiple tickers in parallel."""
+    def _fetch_wrapper(ticker):
+        return fetch_polygon_for_ticker(ticker, start_date, end_date, api_key)
+
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        # map preserves the order of results corresponding to the input iterator
+        results = list(executor.map(_fetch_wrapper, tickers))
+
+    return results
 
 def create_openai_report(data: str, api_key: str) -> str:
     if not api_key:
@@ -116,9 +128,7 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
-        pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
+        pieces = fetch_all_tickers_data(tickers, start_date, end_date, current_polygon_key)
 
         data = "\n".join(pieces)
         print("Fetched data:", data)
