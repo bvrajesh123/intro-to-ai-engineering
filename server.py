@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import json
+import concurrent.futures
 from typing import List
 
 from flask import Flask, request, jsonify, send_from_directory
@@ -41,6 +42,16 @@ def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str, api_ke
 
     print("Polygon raw response:", r.text)
     return r.text
+
+def fetch_all_tickers_data(tickers: List[str], start_date: str, end_date: str, api_key: str) -> List[str]:
+    """Fetches data for multiple tickers in parallel."""
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        futures = [
+            executor.submit(fetch_polygon_for_ticker, t, start_date, end_date, api_key)
+            for t in tickers
+        ]
+        # Result order corresponds to futures order (and thus tickers order)
+        return [f.result() for f in futures]
 
 def create_openai_report(data: str, api_key: str) -> str:
     if not api_key:
@@ -116,10 +127,7 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
-        pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
-
+        pieces = fetch_all_tickers_data(tickers, start_date, end_date, current_polygon_key)
         data = "\n".join(pieces)
         print("Fetched data:", data)
         report = create_openai_report(data, current_hf_token)
