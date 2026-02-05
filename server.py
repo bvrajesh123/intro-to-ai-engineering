@@ -7,6 +7,7 @@ from typing import List
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import requests
+import concurrent.futures
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -41,6 +42,14 @@ def fetch_polygon_for_ticker(ticker: str, start_date: str, end_date: str, api_ke
 
     print("Polygon raw response:", r.text)
     return r.text
+
+def fetch_aggregated_stock_data(tickers: List[str], start_date: str, end_date: str, api_key: str) -> str:
+    # Use ThreadPoolExecutor to fetch data in parallel
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        # map ensures results are returned in the same order as tickers
+        results = executor.map(lambda t: fetch_polygon_for_ticker(t, start_date, end_date, api_key), tickers)
+
+    return "\n".join(results)
 
 def create_openai_report(data: str, api_key: str) -> str:
     if not api_key:
@@ -116,11 +125,7 @@ def api_report():
         return jsonify({"error": "missing date range"}), 400
 
     try:
-        pieces = []
-        for t in tickers:
-            pieces.append(fetch_polygon_for_ticker(t, start_date, end_date, current_polygon_key))
-
-        data = "\n".join(pieces)
+        data = fetch_aggregated_stock_data(tickers, start_date, end_date, current_polygon_key)
         print("Fetched data:", data)
         report = create_openai_report(data, current_hf_token)
         print("Generated report:", report)
